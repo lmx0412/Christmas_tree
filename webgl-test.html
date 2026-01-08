@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>WebGL诊断工具</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .test-item {
+      background: white;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border-left: 4px solid #ddd;
+    }
+    .success {
+      border-left-color: #4CAF50;
+    }
+    .error {
+      border-left-color: #f44336;
+    }
+    .warning {
+      border-left-color: #ff9800;
+    }
+    h1 {
+      color: #333;
+    }
+    code {
+      background: #eee;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: monospace;
+    }
+    .solution {
+      background: #e3f2fd;
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 5px;
+      border-left: 4px solid #2196F3;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔍 WebGL诊断工具</h1>
+  <div id="results"></div>
+
+  <script>
+    const results = document.getElementById('results');
+
+    function addResult(title, message, status) {
+      const div = document.createElement('div');
+      div.className = `test-item ${status}`;
+      div.innerHTML = `<h3>${title}</h3><p>${message}</p>`;
+      results.appendChild(div);
+    }
+
+    // 测试1：浏览器信息
+    addResult(
+      '浏览器信息',
+      `${navigator.userAgent}`,
+      'success'
+    );
+
+    // 测试2：WebGL支持
+    let canvas = document.createElement('canvas');
+    let gl = null;
+    let webglSupported = false;
+
+    try {
+      gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+      webglSupported = !!gl;
+    } catch (e) {
+      console.error('WebGL error:', e);
+    }
+
+    if (webglSupported) {
+      addResult(
+        '✅ WebGL支持',
+        'WebGL已启用且正常工作',
+        'success'
+      );
+
+      // 测试3：WebGL信息
+      const vendor = gl.getParameter(gl.VENDOR);
+      const renderer = gl.getParameter(gl.RENDERER);
+      const version = gl.getParameter(gl.VERSION);
+      
+      addResult(
+        'WebGL详细信息',
+        `供应商: ${vendor}<br>渲染器: ${renderer}<br>版本: ${version}`,
+        'success'
+      );
+
+      // 测试4：WebGL扩展
+      const extensions = gl.getSupportedExtensions();
+      addResult(
+        'WebGL扩展',
+        `支持 ${extensions.length} 个扩展`,
+        'success'
+      );
+
+    } else {
+      addResult(
+        '❌ WebGL不支持',
+        'WebGL未启用或不可用',
+        'error'
+      );
+
+      // 显示解决方案
+      const solution = document.createElement('div');
+      solution.className = 'solution';
+      solution.innerHTML = `
+        <h3>🔧 解决方案：</h3>
+        <h4>Chrome浏览器：</h4>
+        <ol>
+          <li>在地址栏输入：<code>chrome://settings/</code></li>
+          <li>搜索"硬件加速"</li>
+          <li>启用"使用硬件加速模式（如果可用）"</li>
+          <li>重启浏览器</li>
+        </ol>
+        <p>或者在地址栏输入：<code>chrome://flags/#ignore-gpu-blocklist</code>，启用该选项</p>
+
+        <h4>Safari浏览器：</h4>
+        <ol>
+          <li>打开"Safari" → "偏好设置" → "高级"</li>
+          <li>勾选"在菜单栏中显示开发菜单"</li>
+          <li>点击菜单栏的"开发" → "实验性功能"</li>
+          <li>确保WebGL相关功能已启用</li>
+        </ol>
+
+        <h4>Firefox浏览器：</h4>
+        <ol>
+          <li>在地址栏输入：<code>about:config</code></li>
+          <li>搜索 <code>webgl.disabled</code></li>
+          <li>确保值为 <code>false</code></li>
+          <li>搜索 <code>webgl.force-enabled</code></li>
+          <li>设置为 <code>true</code></li>
+        </ol>
+
+        <h4>如果以上方法都不行：</h4>
+        <ul>
+          <li>更新显卡驱动程序</li>
+          <li>尝试使用Chrome或Firefox最新版本</li>
+          <li>检查系统是否禁用了GPU加速</li>
+        </ul>
+      `;
+      results.appendChild(solution);
+    }
+
+    // 测试5：Canvas 2D支持（备用）
+    try {
+      const ctx2d = canvas.getContext('2d');
+      if (ctx2d) {
+        addResult(
+          '✅ Canvas 2D支持',
+          'Canvas 2D可用作备用方案',
+          'success'
+        );
+      }
+    } catch (e) {
+      addResult(
+        '❌ Canvas 2D不支持',
+        'Canvas 2D也不可用',
+        'error'
+      );
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>交互式圣诞树</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 隐藏的视频元素（用于MediaPipe） -->
+  <video id="input-video" autoplay playsinline style="display: none;"></video>
+  
+  <!-- 错误提示 -->
+  <div id="error-message" class="error-message"></div>
+  
+  <!-- 加载提示 -->
+  <div id="loading" class="loading">
+    <p>正在初始化...</p>
+    <p class="hint">请允许摄像头权限</p>
+  </div>
+  
+  <!-- 使用说明 -->
+  <div id="instructions" class="instructions">
+    <h3>使用说明</h3>
+    <ul>
+      <li>握拳：旋转圣诞树</li>
+      <li>张开手：炸开粒子</li>
+      <li>再次握拳：恢复树形</li>
+    </ul>
+    <button id="hide-instructions">我知道了</button>
+  </div>
+  
+  <!-- CDN依赖 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4/hands.js" crossorigin="anonymous"></script>
+  
+  <!-- 应用脚本 -->
+  <script src="config.js"></script>
+  <script src="christmasTree.js"></script>
+  <script src="gestureDetector.js"></script>
+  <script src="stateMachine.js"></script>
+  <script src="particleSystem.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
+

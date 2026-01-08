@@ -1,0 +1,114 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  overflow: hidden;
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+/* Three.js canvas会自动添加 */
+canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* 错误提示 */
+.error-message {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 0, 0, 0.8);
+  color: white;
+  padding: 20px 40px;
+  border-radius: 10px;
+  font-size: 18px;
+  display: none; /* 默认隐藏，有错误时显示 */
+  z-index: 1000;
+}
+
+.error-message:not(:empty) {
+  display: block;
+}
+
+/* 加载提示 */
+.loading {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 999;
+}
+
+.loading p {
+  font-size: 24px;
+  margin: 10px 0;
+}
+
+.loading .hint {
+  font-size: 16px;
+  color: #aaa;
+}
+
+/* 使用说明 */
+.instructions {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 300px;
+  z-index: 100;
+}
+
+.instructions h3 {
+  margin-bottom: 10px;
+  color: #FFD700;
+}
+
+.instructions ul {
+  list-style: none;
+  margin: 10px 0;
+}
+
+.instructions li {
+  margin: 8px 0;
+  padding-left: 20px;
+  position: relative;
+}
+
+.instructions li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #9370DB;
+}
+
+.instructions button {
+  margin-top: 15px;
+  padding: 8px 16px;
+  background: #9370DB;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.instructions button:hover {
+  background: #7B5CBB;
+}
+
+/* 隐藏类 */
+.hidden {
+  display: none !important;
+}
+
